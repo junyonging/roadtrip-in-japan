@@ -157,7 +157,7 @@
     .app-shell {
       max-width: 840px;
       margin: 0 auto;
-      padding: 16px 16px 96px;
+      padding: 16px 16px 48px;
     }
 
     /* Top Header & Summary */
@@ -595,6 +595,58 @@
     .phrase-yomi { font-size: 12.5px; color: var(--blue); font-weight: 600; }
     .phrase-ko { font-size: 13.5px; color: var(--text-secondary); font-weight: 600; }
 
+    /* Developer Footer */
+    .dev-footer {
+      margin-top: 28px;
+      padding: 20px;
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-creator {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .footer-role {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom {
+      padding-top: 12px;
+      border-top: 1px solid #F2F4F6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
     /* Big Phrase Modal */
     #phrase-modal {
       position: fixed;
@@ -728,7 +780,7 @@
       <button type="button" class="nav-tab" data-tab="schedule" onclick="switchTab('schedule')">일정·길찾기</button>
       <button type="button" class="nav-tab" data-tab="checklist" onclick="switchTab('checklist')">체크리스트</button>
       <button type="button" class="nav-tab" data-tab="settlement" onclick="switchTab('settlement')">공용·개인 정산</button>
-      <button type="button" class="nav-tab" data-tab="helper" onclick="switchTab('helper')">현지 도우미</button>
+      <button type="button" class="nav-tab" data-tab="helper" onclick="switchTab('helper')">가이드라인</button>
       <button type="button" class="nav-tab" data-tab="settings" onclick="switchTab('settings')">멤버·백업</button>
     </nav>
 
@@ -1045,13 +1097,13 @@
       </div>
     </section>
 
-    <!-- TAB 5: 일본 현지 빠른 도우미 카드 -->
+    <!-- TAB 5: 일본 여행 가이드라인 -->
     <section id="tab-helper" class="tab-panel hidden">
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">긴급 연락처 & 렌터카/숙소 메모</h2>
-            <p class="card-subtitle">현장에서 바로 꺼내 볼 수 있도록 메모를 저장해 두세요.</p>
+            <h2 class="card-title">긴급 연락처 & 렌터카/숙소 가이드라인</h2>
+            <p class="card-subtitle">현장에서 바로 꺼내 볼 수 있도록 가이드라인과 메모를 저장해 두세요.</p>
           </div>
           <button type="button" class="btn btn-primary btn-sm" onclick="saveHelperNotes()">메모 저장</button>
         </div>
@@ -1070,7 +1122,7 @@
         <div class="form-grid">
           <div>
             <label class="field-label">숙소 정보 (이름·주소·전화)</label>
-            <textarea id="note-hotel" placeholder="예: 다카마쓰 시내 호텔 / 연락처"></textarea>
+            <textarea id="note-hotel" placeholder="예: 숙소명, 주소, 체크인 시간, 연락처"></textarea>
           </div>
           <div>
             <label class="field-label">렌터카 · 긴급 로드서비스 연락처</label>
@@ -1119,11 +1171,29 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
           <button type="button" class="btn btn-soft-blue btn-sm" onclick="exportBackupCode()">백업 코드 복사</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="importBackupCode()">백업 코드 불러오기</button>
-          <button type="button" class="btn btn-danger-soft btn-sm" onclick="resetDemoData()">초기 샘플로 리셋</button>
+          <button type="button" class="btn btn-danger-soft btn-sm" onclick="resetDemoData()">전체 데이터 비우기</button>
         </div>
         <textarea id="backup-code-area" placeholder="여기에 백업 코드가 생성되거나, 불러올 코드를 붙여넣으세요."></textarea>
       </div>
     </section>
+
+    <!-- 하단 1인 개발자 크레딧 푸터 -->
+    <footer class="dev-footer" aria-label="제작자 정보">
+      <div class="footer-top">
+        <div>
+          <div class="footer-creator">Designed &amp; Developed by 김준용 · 제39대 부총학생회장</div>
+          <div class="footer-role">2027 일본 로드트립 가이드라인 v1.0 · 기능 문의 및 개선 제안은 단톡방으로 전달해 주세요.</div>
+        </div>
+        <div class="footer-links">
+          <a class="btn btn-soft-blue btn-sm" href="https://junyonging.github.io/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">포트폴리오 ↗</a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/junyonging/roadtrip-in-japan" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>HTML5 · Vanilla JS · Firebase Realtime DB · GitHub Pages</span>
+        <span>© 2027 Kim Junyong. All rights reserved.</span>
+      </div>
+    </footer>
   </main>
 
   <!-- 큰 글씨 일본어 모달 -->
@@ -1158,9 +1228,9 @@
 
     const PASSCODE = "trip2027";
     const DEPARTURE_DATE = "2027-02-23";
-    const STORAGE_KEY = "takamatsu_2027_trip_state_v2";
-    const FX_CACHE_KEY = "takamatsu_2027_fx_cache_v1";
-    const AUTH_KEY = "takamatsu_2027_unlocked";
+    const STORAGE_KEY = "roadtrip_2027_trip_state_v3";
+    const FX_CACHE_KEY = "roadtrip_2027_fx_cache_v2";
+    const AUTH_KEY = "roadtrip_2027_unlocked";
     const DB_PATH = "trips/takamatsu-2027";
 
     const DEFAULT_PHRASES = [
@@ -1182,84 +1252,11 @@
         feePerPerson: 300000,
         expectedBudget: 2400000,
         gmapsApiKey: "",
-        candidates: [
-          {
-            id: "cand-1",
-            tag: "숙소 후보",
-            author: "준용",
-            title: "다카마쓰 역·항구 인근 주차 연계 비즈니스 호텔 (트윈 3실)",
-            url: "https://www.google.com/maps/search/?api=1&query=Takamatsu+Station+hotel+parking",
-            memo: "6인 트윈 3실 기준 주차 가능 여부 및 1박 주차 요금 확인 필요",
-            checked: false,
-            votes: { "준용": true, "승민": true, "재형": true },
-            comments: [
-              { id: "c-1", author: "승민", text: "주차장 높이 제한이랑 제휴 주차비 같이 체크해 보자!" }
-            ]
-          },
-          {
-            id: "cand-2",
-            tag: "맛집·카페",
-            author: "재형",
-            title: "사누키 우동 아침 투어 (다카마쓰 시내)",
-            url: "https://www.google.com/maps/search/?api=1&query=Sanuki+Udon+Takamatsu",
-            memo: "오전 일찍 여는 로컬 우동집 위주로 동선 묶기",
-            checked: true,
-            votes: { "준용": true, "재형": true, "재웅": true, "윤구": true },
-            comments: []
-          }
-        ],
+        candidates: [],
         days: ["1일차 (2/23)", "2일차 (2/24)", "3일차 (2/25)"],
-        schedules: [
-          {
-            id: "sch-1",
-            day: "1일차 (2/23)",
-            time: "11:30 - 13:00",
-            title: "다카마쓰 공항 도착 & 렌터카 인수",
-            transport: "공항 카운터 이동",
-            code: "香川県高松市岡本町1390-5",
-            status: "확정",
-            memo: "6인 탑승 차량(미니밴/SUV 등) 외관·타이어 영상 촬영 후 출발, 좌측통행 주의",
-            planb: "수속 지연 시 공항 리무진 버스 병행 검토"
-          },
-          {
-            id: "sch-2",
-            day: "1일차 (2/23)",
-            time: "13:30 - 15:30",
-            title: "리쓰린 공원 산책 & 점심",
-            transport: "렌터카 약 25분",
-            code: "香川県高松市栗林町1-20-16 / Mapcode 60522679*12",
-            status: "미정",
-            memo: "동문/남문 주차장 확인",
-            planb: "비 오면 다카마쓰 마루가메마치 아케이드 이동"
-          }
-        ],
-        checklist: [
-          { id: "chk-1", cat: "예약/서류", label: "여권 유효기간 확인 및 운전자 국제운전면허증 지참", assignee: "준용", done: false },
-          { id: "chk-2", cat: "차량/교통", label: "렌터카 CDW+NOC 풀커버 보험 약관 및 ETC 카드 확인", assignee: "승민", done: false },
-          { id: "chk-3", cat: "출입국/통신", label: "일본 데이터 eSIM/로밍 및 Visit Japan Web 등록", assignee: "재웅", done: false },
-          { id: "chk-4", cat: "공용", label: "공용 지갑 현금(엔화) 인출 및 비상 연락망 공유", assignee: "윤구", done: false },
-          { id: "chk-5", cat: "예약/서류", label: "숙소 3실 예약 바우처 및 체크인 규정 확인", assignee: "일환", done: false }
-        ],
-        expenses: [
-          {
-            id: "exp-1",
-            title: "초기 공용 엔화 환전(예시)",
-            amount: 60000,
-            currency: "JPY",
-            source: "pool",
-            payer: "준용",
-            participants: []
-          },
-          {
-            id: "exp-2",
-            title: "렌터카 예약금 일부 선결제(예시)",
-            amount: 180000,
-            currency: "KRW",
-            source: "personal",
-            payer: "승민",
-            participants: []
-          }
-        ],
+        schedules: [],
+        checklist: [],
+        expenses: [],
         helperNotes: {
           hotel: "",
           car: "",
@@ -1268,19 +1265,40 @@
       };
     }
 
+    function mergeSafeState(base, incoming) {
+      if (!incoming || typeof incoming !== "object") return base;
+      const next = { ...base };
+      Object.keys(base).forEach((key) => {
+        const val = incoming[key];
+        if (Array.isArray(base[key])) {
+          if (key === "members" || key === "days") {
+            next[key] = Array.isArray(val) && val.length > 0 ? val : base[key];
+          } else {
+            next[key] = Array.isArray(val) ? val : [];
+          }
+        } else if (val !== null && val !== undefined) {
+          next[key] = typeof base[key] === "object" && !Array.isArray(base[key])
+            ? { ...base[key], ...val }
+            : val;
+        }
+      });
+      return next;
+    }
+
     let state = loadLocalState();
     let activeCandFilter = "전체";
     let activeDay = state.days[0] || "1일차 (2/23)";
     let activeCheckFilter = "전체";
     let dbRef = null;
     let isRemoteUpdating = false;
+    let hasInitialFirebaseSync = false;
 
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createDefaultState();
         const parsed = JSON.parse(raw);
-        return { ...createDefaultState(), ...parsed };
+        return mergeSafeState(createDefaultState(), parsed);
       } catch {
         return createDefaultState();
       }
@@ -1296,7 +1314,7 @@
 
     function persistState(pushRemote = true) {
       saveLocalState();
-      if (pushRemote && dbRef && !isRemoteUpdating) {
+      if (pushRemote && dbRef && hasInitialFirebaseSync && !isRemoteUpdating) {
         set(dbRef, state).catch((err) => {
           console.warn("Firebase write error:", err);
           setSyncStatus("offline", "로컬 저장 모드");
@@ -1322,22 +1340,20 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
         dbRef = ref(db, DB_PATH);
-        setSyncStatus("online", "실시간 동기화");
+        setSyncStatus("online", "동기화 확인 중...");
 
         onValue(dbRef, (snapshot) => {
           const val = snapshot.val();
+          hasInitialFirebaseSync = true;
           if (val && typeof val === "object") {
             isRemoteUpdating = true;
-            state = {
-              ...createDefaultState(),
-              ...val,
-              members: Array.isArray(val.members) && val.members.length ? val.members : createDefaultState().members,
-              days: Array.isArray(val.days) && val.days.length ? val.days : createDefaultState().days,
-              candidates: Array.isArray(val.candidates) ? val.candidates : [],
-              schedules: Array.isArray(val.schedules) ? val.schedules : [],
-              checklist: Array.isArray(val.checklist) ? val.checklist : [],
-              expenses: Array.isArray(val.expenses) ? val.expenses : []
-            };
+            const currentFx = state.fxPer100Jpy;
+            const currentFxSrc = state.fxSource;
+            state = mergeSafeState(createDefaultState(), val);
+            if (currentFxSrc === "실시간 API" && typeof currentFx === "number" && currentFx > 0) {
+              state.fxPer100Jpy = currentFx;
+              state.fxSource = currentFxSrc;
+            }
             if (!state.days.includes(activeDay)) {
               activeDay = state.days[0];
             }
@@ -1347,6 +1363,7 @@
             isRemoteUpdating = false;
             setSyncStatus("online", "실시간 동기화");
           } else {
+            setSyncStatus("online", "실시간 동기화");
             set(dbRef, state).catch(() => {});
           }
         }, (err) => {
@@ -1431,7 +1448,7 @@
           localStorage.setItem(FX_CACHE_KEY, JSON.stringify(cachePayload));
           fxMeta.textContent = `실시간 반영 (${cachePayload.updatedAt})`;
           document.getElementById("fx-input").value = per100;
-          persistState(true);
+          persistState(notify);
           renderSummaryAndSettlement();
           if (notify) showToast(`실시간 환율 업데이트: 100엔 = ${per100}원`);
           return;
@@ -1595,7 +1612,7 @@
         : state.candidates.filter((c) => c.tag === activeCandFilter);
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="item-meta" style="text-align:center; padding:18px;">해당 태그의 후보가 없습니다.</div>`;
+        listEl.innerHTML = `<div class="item-meta" style="text-align:center; padding:18px;">등록된 후보가 없습니다. 위 폼에서 첫 후보를 등록해 보세요.</div>`;
         return;
       }
 
@@ -1889,7 +1906,7 @@
         : state.checklist.filter((c) => c.cat === activeCheckFilter);
 
       if (!filtered.length) {
-        el.innerHTML = `<div class="item-meta" style="text-align:center; padding:18px;">표시할 준비물 항목이 없습니다.</div>`;
+        el.innerHTML = `<div class="item-meta" style="text-align:center; padding:18px;">등록된 준비물 항목이 없습니다.</div>`;
         return;
       }
 
@@ -2132,7 +2149,7 @@
         driving: document.getElementById("note-driving").value
       };
       persistState(true);
-      showToast("현지 도우미 메모가 저장되었습니다.");
+      showToast("가이드라인 메모가 저장되었습니다.");
     };
 
     window.openPhraseModal = function(idx) {
@@ -2179,13 +2196,7 @@
       try {
         const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
         if (!decoded || typeof decoded !== "object") throw new Error("Invalid payload");
-        state = { ...createDefaultState(), ...decoded };
-        if (!Array.isArray(state.members) || !state.members.length) {
-          state.members = createDefaultState().members;
-        }
-        if (!Array.isArray(state.days) || !state.days.length) {
-          state.days = createDefaultState().days;
-        }
+        state = mergeSafeState(createDefaultState(), decoded);
         activeDay = state.days[0];
         renderMemberSelects();
         persistState(true);
@@ -2207,7 +2218,7 @@
       renderMemberSelects();
       persistState(true);
       renderAll();
-      showToast("초기 샘플 데이터로 리셋되었습니다.");
+      showToast("전체 데이터가 깔끔하게 비워졌습니다.");
     };
 
     // Esc helpers
@@ -2222,14 +2233,6 @@
 
     function escapeAttr(str) {
       return escapeHtml(str).replace(/`/g, "&#96;");
-    }
-
-    function escapeJs(str) {
-      return String(str ?? "")
-        .replace(/\\/g, "\\\\")
-        .replace(/'/g, "\\'")
-        .replace(/"/g, '\\"')
-        .replace(/\n/g, "\\n");
     }
 
     function renderAll() {
