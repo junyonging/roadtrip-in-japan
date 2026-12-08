@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#3182F6" />
+  <title>2027 다카마쓰 로드트립 | 여행 준비 & 현장 동행</title>
+  <style>
+    :root {
+      --bg: #F2F4F6;
+      --surface: #FFFFFF;
+      --surface-subtle: #F9FAFB;
+      --text-primary: #191F28;
+      --text-secondary: #4E5968;
+      --text-muted: #8B95A1;
+      --blue: #3182F6;
+      --blue-hover: #1B64DA;
+      --blue-bg: #E8F3FF;
+      --green: #03B26F;
+      --green-bg: #E6F8F0;
+      --red: #F04452;
+      --red-bg: #FFEBEE;
+      --amber: #F59E0B;
+      --amber-bg: #FEF3C7;
+      --border: #E5E8EB;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 2px 12px rgba(25, 31, 40, 0.04);
+      --shadow-float: 0 10px 28px rgba(25, 31, 40, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Lock Screen */
+    #lock-screen {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(180deg, #E8F3FF 0%, var(--bg) 55%);
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-float);
+      text-align: center;
+    }
+
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .lock-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+
+    .lock-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 0 0 22px;
+    }
+
+    .lock-input {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .lock-error {
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 20px;
+      margin-bottom: 8px;
+    }
+
+    /* App Container */
+    .app-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px 16px 96px;
+    }
+
+    /* Top Header & Summary */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .dday-pill {
+      background: var(--blue);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-card);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .sync-dot.online { background: var(--green); }
+    .sync-dot.offline { background: var(--text-muted); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .summary-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .summary-value {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+    }
+
+    .summary-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .fx-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .fx-inline input {
+      padding: 6px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      width: 92px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      flex: 0 0 auto;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .nav-tab.active {
+      background: var(--text-primary);
+      color: #FFFFFF;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 2px 0 0;
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-primary { background: var(--blue); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-secondary { background: var(--surface-subtle); color: var(--text-primary); border: 1px solid var(--border); }
+    .btn-soft-blue { background: var(--blue-bg); color: var(--blue); }
+    .btn-danger-soft { background: var(--red-bg); color: var(--red); }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: var(--radius-sm); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-amber { background: var(--amber-bg); color: #B45309; }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-gray { background: #F2F4F6; color: var(--text-secondary); }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-full { grid-column: 1 / -1; }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    /* Item List & Sub-elements */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-box {
+      background: var(--surface-subtle);
+      border: 1px solid #ECEFF3;
+      border-radius: var(--radius-lg);
+      padding: 15px;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 4px 0;
+      word-break: break-word;
+    }
+
+    .item-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 11px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .member-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .member-chip.active {
+      background: var(--blue-bg);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* Comments */
+    .comment-list {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .comment-row {
+      font-size: 13px;
+      background: var(--surface);
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .comment-form input {
+      padding: 8px 11px;
+      font-size: 13px;
+    }
+
+    /* Day Tabs */
+    .day-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .day-tab {
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .day-tab.active {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    /* Checklist */
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      border: 1px solid #ECEFF3;
+    }
+
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .check-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-label {
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .check-label.done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Settlement */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .stat-row { grid-template-columns: 1fr; }
+    }
+
+    .balance-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .pos { color: var(--green); font-weight: 800; }
+    .neg { color: var(--red); font-weight: 800; }
+
+    /* Phrase Cards */
+    .phrase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .phrase-grid { grid-template-columns: 1fr; }
+    }
+
+    .phrase-card {
+      text-align: left;
+      background: var(--surface-subtle);
+      border: 1px solid #ECEFF3;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .phrase-jp { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+    .phrase-yomi { font-size: 12.5px; color: var(--blue); font-weight: 600; }
+    .phrase-ko { font-size: 13.5px; color: var(--text-secondary); font-weight: 600; }
+
+    /* Big Phrase Modal */
+    #phrase-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .phrase-modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-float);
+    }
+
+    .big-jp {
+      font-size: clamp(26px, 6vw, 40px);
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 12px 0;
+      word-break: keep-all;
+    }
+
+    .big-yomi { font-size: 17px; color: var(--blue); font-weight: 700; margin-bottom: 8px; }
+    .big-ko { font-size: 18px; color: var(--text-secondary); font-weight: 700; margin-bottom: 22px; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: #191F28;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1000;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: var(--shadow-float);
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 입장 암호 잠금 화면 -->
+  <section id="lock-screen">
+    <div class="lock-card">
+      <div class="lock-badge">2027.02.23 출발 · 다카마쓰 로드트립</div>
+      <h1 class="lock-title">여행 멤버 전용 공간</h1>
+      <p class="lock-desc">준용 · 승민 · 재형 · 재웅 · 윤구 · 일환<br />후보 투표, 일정·경로, 체크리스트, 공용 정산 보드</p>
+      <form id="unlock-form">
+        <input
+          id="passcode-input"
+          class="lock-input"
+          type="password"
+          placeholder="입장 암호를 입력하세요 (trip2027)"
+          autocomplete="current-password"
+          required
+        />
+        <div id="lock-error" class="lock-error"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">입장하기</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. 메인 앱 -->
+  <main id="app-main" class="app-shell hidden">
+    <header>
+      <div class="top-bar">
+        <div class="brand-group">
+          <h1 class="brand-title">다카마쓰 2027</h1>
+          <span id="dday-badge" class="dday-pill">D-Day</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="sync-pill" title="실시간 동기화 상태">
+            <span id="sync-dot" class="sync-dot"></span>
+            <span id="sync-text">연결 중...</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="lockApp()">잠금</button>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-label">
+            <span>실시간 환율 (100 JPY)</span>
+            <button type="button" class="btn btn-soft-blue btn-sm" style="padding:3px 8px; font-size:11.5px;" onclick="fetchExchangeRate(true)">새로고침</button>
+          </div>
+          <div class="fx-inline">
+            <input id="fx-input" type="number" step="0.1" min="100" max="5000" onchange="updateManualFx(this.value)" />
+            <span style="font-weight:700; font-size:14px;">원</span>
+          </div>
+          <div id="fx-meta" class="summary-sub">자동 조회 대기 중</div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-label">공용 지갑 잔액</div>
+          <div id="summary-wallet" class="summary-value">0원</div>
+          <div id="summary-wallet-sub" class="summary-sub">공용 지출 집계 중</div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-label">예상 예산 / 1인당 정산</div>
+          <div id="summary-budget" class="summary-value">0원</div>
+          <div id="summary-per-person" class="summary-sub">6인 기준 계산 중</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 탭 내비게이션 -->
+    <nav class="nav-tabs" aria-label="주요 메뉴">
+      <button type="button" class="nav-tab active" data-tab="board" onclick="switchTab('board')">후보·투표</button>
+      <button type="button" class="nav-tab" data-tab="schedule" onclick="switchTab('schedule')">일정·길찾기</button>
+      <button type="button" class="nav-tab" data-tab="checklist" onclick="switchTab('checklist')">체크리스트</button>
+      <button type="button" class="nav-tab" data-tab="settlement" onclick="switchTab('settlement')">공용·개인 정산</button>
+      <button type="button" class="nav-tab" data-tab="helper" onclick="switchTab('helper')">현지 도우미</button>
+      <button type="button" class="nav-tab" data-tab="settings" onclick="switchTab('settings')">멤버·백업</button>
+    </nav>
+
+    <!-- TAB 1: 후보 링크·투표·의견 보드 -->
+    <section id="tab-board" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">후보 링크 등록</h2>
+            <p class="card-subtitle">숙소, 코스, 맛집·카페, 이동·기타 후보를 올리고 픽/의견을 남겨보세요.</p>
+          </div>
+        </div>
+        <form id="candidate-form" class="form-grid" onsubmit="addCandidate(event)">
+          <div>
+            <label class="field-label">태그</label>
+            <select id="cand-tag">
+              <option value="숙소 후보">숙소 후보</option>
+              <option value="일정·코스">일정·코스</option>
+              <option value="맛집·카페">맛집·카페</option>
+              <option value="이동·기타">이동·기타</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">작성자</label>
+            <select id="cand-author" class="member-select"></select>
+          </div>
+          <div class="form-full">
+            <label class="field-label">제목</label>
+            <input id="cand-title" type="text" placeholder="예: 리쓰린 공원 근처 주차 가능 호텔 / 사누키 우동 맛집" required />
+          </div>
+          <div class="form-full">
+            <label class="field-label">URL (선택)</label>
+            <input id="cand-url" type="url" placeholder="https://..." />
+          </div>
+          <div class="form-full">
+            <label class="field-label">메모</label>
+            <textarea id="cand-memo" placeholder="주차비, 추천 이유, 운영 시간 등 메모"></textarea>
+          </div>
+          <div class="form-full">
+            <button type="submit" class="btn btn-primary" style="width:100%;">후보 등록하기</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">등록된 후보 목록</h2>
+          <div class="chip-group" id="cand-filter-group">
+            <button type="button" class="member-chip active" onclick="setCandidateFilter('전체', this)">전체</button>
+            <button type="button" class="member-chip" onclick="setCandidateFilter('숙소 후보', this)">숙소 후보</button>
+            <button type="button" class="member-chip" onclick="setCandidateFilter('일정·코스', this)">일정·코스</button>
+            <button type="button" class="member-chip" onclick="setCandidateFilter('맛집·카페', this)">맛집·카페</button>
+            <button type="button" class="member-chip" onclick="setCandidateFilter('이동·기타', this)">이동·기타</button>
+          </div>
+        </div>
+        <div id="candidate-list" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 일정표 & Google Maps 경로/이동 시간 생성기 -->
+    <section id="tab-schedule" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Google Maps 경로 & 이동 시간 생성기</h2>
+            <p class="card-subtitle">출발지·도착지·이동수단으로 길찾기 링크를 만들고, API 키 등록 시 거리/시간을 조회합니다.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleMapsApiBox()">API 키 설정</button>
+        </div>
+
+        <div id="maps-api-box" class="item-box hidden" style="margin-bottom:12px;">
+          <label class="field-label">Google Maps API Key (선택 · Distance Matrix용)</label>
+          <div style="display:flex; gap:8px;">
+            <input id="gmaps-api-key" type="password" placeholder="AIza... (없어도 길찾기 링크 생성 가능)" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveMapsApiKey()">저장</button>
+          </div>
+          <p class="item-meta" style="margin-top:6px;">브라우저에 저장되며, 키가 없어도 Google Maps 길찾기 URL 생성과 수동 이동 시간 입력이 정상 작동합니다.</p>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label">출발지 (선택)</label>
+            <input id="route-origin" type="text" placeholder="예: 高松空港 또는 Takamatsu Station" />
+          </div>
+          <div>
+            <label class="field-label">도착지 (필수)</label>
+            <input id="route-dest" type="text" placeholder="예: 栗林公園 또는 Ritsurin Garden" />
+          </div>
+          <div>
+            <label class="field-label">이동 수단</label>
+            <select id="route-mode">
+              <option value="driving">자동차 (driving)</option>
+              <option value="transit">대중교통 (transit)</option>
+              <option value="walking">도보 (walking)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">예상 소요 시간 (수동/자동)</label>
+            <input id="route-duration-manual" type="text" placeholder="예: 약 25분 (14.2km)" />
+          </div>
+          <div class="form-full" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft-blue" onclick="queryMapsDistance()">예상 시간/거리 조회</button>
+            <button type="button" class="btn btn-primary" onclick="openRouteInGoogleMaps()">Google Maps 길찾기 열기</button>
+          </div>
+        </div>
+        <div id="route-result-box" class="item-meta" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">일정 추가</h2>
+            <p class="card-subtitle">일자별 일정을 관리하고 일본어 주소·맵코드 복사 및 Plan B를 기록하세요.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="addDay()">+ 일차 추가</button>
+        </div>
+
+        <form id="schedule-form" class="form-grid" onsubmit="addScheduleItem(event)">
+          <div>
+            <label class="field-label">일자</label>
+            <select id="sched-day"></select>
+          </div>
+          <div>
+            <label class="field-label">시간</label>
+            <input id="sched-time" type="text" placeholder="예: 10:30 - 12:00" />
+          </div>
+          <div>
+            <label class="field-label">일정 제목</label>
+            <input id="sched-title" type="text" placeholder="예: 리쓰린 공원 산책" required />
+          </div>
+          <div>
+            <label class="field-label">이동 수단 / 소요</label>
+            <input id="sched-transport" type="text" placeholder="예: 렌터카 약 25분" />
+          </div>
+          <div>
+            <label class="field-label">일본어 주소 / 맵코드</label>
+            <input id="sched-code" type="text" placeholder="예: 香川県高松市栗林町1-20-16 / Mapcode 60522679*12" />
+          </div>
+          <div>
+            <label class="field-label">상태</label>
+            <select id="sched-status">
+              <option value="미정">미정</option>
+              <option value="확정">확정</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">체류 메모</label>
+            <input id="sched-memo" type="text" placeholder="주차장 위치, 입장료, 웨이팅 팁 등" />
+          </div>
+          <div>
+            <label class="field-label">대안 일정 (Plan B - 우천/대기)</label>
+            <input id="sched-planb" type="text" placeholder="예: 비 오면 다카마쓰 마루가메마치 아케이드" />
+          </div>
+          <div class="form-full">
+            <button type="submit" class="btn btn-primary" style="width:100%;">일정 추가하기</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">일자별 일정표</h2>
+        </div>
+        <div id="day-tabs" class="day-tabs"></div>
+        <div id="schedule-list" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 준비 체크리스트 & 역할 분담 -->
+    <section id="tab-checklist" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">준비 체크리스트 & 역할 분담</h2>
+            <p class="card-subtitle">카테고리별 준비물을 체크하고 담당자를 지정하세요.</p>
+          </div>
+          <button type="button" class="btn btn-soft-blue btn-sm" onclick="copyChecklistShare()">단톡방 공유 복사</button>
+        </div>
+
+        <form id="checklist-form" class="form-grid" onsubmit="addChecklistItem(event)">
+          <div>
+            <label class="field-label">카테고리</label>
+            <select id="check-cat">
+              <option value="공용">공용</option>
+              <option value="개인">개인</option>
+              <option value="예약/서류">예약/서류</option>
+              <option value="출입국/통신">출입국/통신</option>
+              <option value="차량/교통">차량/교통</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">담당자</label>
+            <select id="check-assignee" class="member-select"></select>
+          </div>
+          <div class="form-full">
+            <label class="field-label">준비물 / 할 일</label>
+            <input id="check-label" type="text" placeholder="예: 국제운전면허증 + 여권 + 렌터카 바우처 확인" required />
+          </div>
+          <div class="form-full">
+            <button type="submit" class="btn btn-primary" style="width:100%;">항목 추가하기</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">카테고리 필터</h2>
+          <div class="chip-group" id="check-filter-group">
+            <button type="button" class="member-chip active" onclick="setCheckFilter('전체', this)">전체</button>
+            <button type="button" class="member-chip" onclick="setCheckFilter('공용', this)">공용</button>
+            <button type="button" class="member-chip" onclick="setCheckFilter('개인', this)">개인</button>
+            <button type="button" class="member-chip" onclick="setCheckFilter('예약/서류', this)">예약/서류</button>
+            <button type="button" class="member-chip" onclick="setCheckFilter('출입국/통신', this)">출입국/통신</button>
+            <button type="button" class="member-chip" onclick="setCheckFilter('차량/교통', this)">차량/교통</button>
+          </div>
+        </div>
+        <div id="checklist-items" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 공용 회비 + 개인 결제 통합 정산기 -->
+    <section id="tab-settlement" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">공용 회비 & 예상 예산 설정</h2>
+            <p class="card-subtitle">1인당 공용 회비와 사전 예상 총예산(KRW)을 설정하면 잔액이 자동 계산됩니다.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-label">1인당 공용 회비 납입액 (원)</label>
+            <input id="fee-per-person" type="number" min="0" step="1000" onchange="updatePoolSettings()" />
+          </div>
+          <div>
+            <label class="field-label">사전 예상 총예산 (원)</label>
+            <input id="expected-budget" type="number" min="0" step="10000" onchange="updatePoolSettings()" />
+          </div>
+        </div>
+        <div class="stat-row" style="margin-top:14px;">
+          <div class="item-box">
+            <div class="item-meta">총 공용 회비 모금액</div>
+            <div id="pool-collected" class="summary-value">0원</div>
+          </div>
+          <div class="item-box">
+            <div class="item-meta">공용 지갑 사용액 / 남은 잔액</div>
+            <div id="pool-remaining-box" class="summary-value">0원</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">지출 내역 입력</h2>
+        </div>
+        <form id="expense-form" class="form-grid" onsubmit="addExpense(event)">
+          <div class="form-full">
+            <label class="field-label">항목명</label>
+            <input id="exp-title" type="text" placeholder="예: 렌터카 주유비 / 우동 점심 / 고속도로 톨비" required />
+          </div>
+          <div>
+            <label class="field-label">금액</label>
+            <input id="exp-amount" type="number" min="1" step="any" placeholder="예: 4500 또는 35000" required />
+          </div>
+          <div>
+            <label class="field-label">통화</label>
+            <select id="exp-currency">
+              <option value="JPY">엔화 (JPY)</option>
+              <option value="KRW">원화 (KRW)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">결제 출처</label>
+            <select id="exp-source">
+              <option value="pool">공용 지갑</option>
+              <option value="personal">개인 선결제</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">결제자</label>
+            <select id="exp-payer" class="member-select"></select>
+          </div>
+          <div class="form-full">
+            <label class="field-label">
+              <span>참여 인원 (선택된 멤버끼리 N빵)</span>
+              <button type="button" class="btn btn-soft-blue btn-sm" style="padding:2px 8px; font-size:11.5px;" onclick="selectAllParticipants()">전체 선택</button>
+            </label>
+            <div id="exp-participants" class="chip-group"></div>
+          </div>
+          <div class="form-full">
+            <button type="submit" class="btn btn-primary" style="width:100%;">지출 추가하기</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">개인별 순액 & 최소 송금 정산</h2>
+            <p class="card-subtitle">공용 지갑 지출은 공동 차감되며, 개인 선결제 기준으로 받을 돈/보낼 돈을 계산합니다.</p>
+          </div>
+          <button type="button" class="btn btn-soft-blue btn-sm" onclick="copySettlementShare()">정산 결과 복사</button>
+        </div>
+        <div id="member-balances" class="stack" style="margin-bottom:14px;"></div>
+        <div class="field-label">추천 송금 내역 (최소 송금 횟수)</div>
+        <div id="transfer-list" class="stack"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">지출 내역</h2>
+        </div>
+        <div id="expense-list" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 일본 현지 빠른 도우미 카드 -->
+    <section id="tab-helper" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">긴급 연락처 & 렌터카/숙소 메모</h2>
+            <p class="card-subtitle">현장에서 바로 꺼내 볼 수 있도록 메모를 저장해 두세요.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveHelperNotes()">메모 저장</button>
+        </div>
+        <div class="stat-row">
+          <div class="item-box">
+            <span class="badge badge-red">경찰 긴급신고</span>
+            <div class="summary-value" style="margin-top:6px;">110</div>
+            <div class="item-meta">사고·분실·도난 발생 시 즉시 신고</div>
+          </div>
+          <div class="item-box">
+            <span class="badge badge-amber">구급 · 소방</span>
+            <div class="summary-value" style="margin-top:6px;">119</div>
+            <div class="item-meta">부상·응급환자·화재 발생 시</div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-label">숙소 정보 (이름·주소·전화)</label>
+            <textarea id="note-hotel" placeholder="예: 다카마쓰 시내 호텔 / 연락처"></textarea>
+          </div>
+          <div>
+            <label class="field-label">렌터카 · 긴급 로드서비스 연락처</label>
+            <textarea id="note-car" placeholder="예: 예약번호, 차량번호, 긴급출동 번호"></textarea>
+          </div>
+          <div class="form-full">
+            <label class="field-label">주행·사고 시 확인 사항</label>
+            <textarea id="note-driving" placeholder="1. 좌측통행 및 우측 와이퍼/좌측 방향지시등 확인&#10;2. 사고·접촉 시 즉시 정차 후 경찰(110) 및 렌터카 회사 통보(폴리스 리포트 필수)"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">현장 일본어 빠른 카드</h2>
+            <p class="card-subtitle">카드를 누르면 상대방에게 보여주기 쉬운 큰 글씨 화면으로 열립니다.</p>
+          </div>
+        </div>
+        <div id="phrase-list" class="phrase-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: 멤버 관리 & 백업/복원 -->
+    <section id="tab-settings" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">여행 멤버 설정</h2>
+            <p class="card-subtitle">쉼표(,)로 구분해 입력하면 투표·체크리스트·정산 멤버에 반영됩니다.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input id="members-input" type="text" placeholder="준용, 승민, 재형, 재웅, 윤구, 일환" />
+          <button type="button" class="btn btn-primary" onclick="saveMembers()">적용</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">상태 코드 백업 & 불러오기</h2>
+            <p class="card-subtitle">오프라인 백업이나 다른 그룹/기기로 데이터를 옮길 때 사용하세요.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button type="button" class="btn btn-soft-blue btn-sm" onclick="exportBackupCode()">백업 코드 복사</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="importBackupCode()">백업 코드 불러오기</button>
+          <button type="button" class="btn btn-danger-soft btn-sm" onclick="resetDemoData()">초기 샘플로 리셋</button>
+        </div>
+        <textarea id="backup-code-area" placeholder="여기에 백업 코드가 생성되거나, 불러올 코드를 붙여넣으세요."></textarea>
+      </div>
+    </section>
+  </main>
+
+  <!-- 큰 글씨 일본어 모달 -->
+  <div id="phrase-modal" class="hidden" onclick="closePhraseModal()">
+    <div class="phrase-modal-box" onclick="event.stopPropagation()">
+      <span id="modal-phrase-cat" class="badge badge-blue">식당</span>
+      <div id="modal-phrase-jp" class="big-jp"></div>
+      <div id="modal-phrase-yomi" class="big-yomi"></div>
+      <div id="modal-phrase-ko" class="big-ko"></div>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="closePhraseModal()">닫기</button>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Firebase Realtime Database (CDN) + 앱 로직 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    // =========================================================================
+    // [Firebase 설정] 다른 Firebase 프로젝트를 쓸 경우 아래 객체만 교체하세요.
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyARXAIGftt-2FgQRkl9VrG68nvNVvq9c10",
+      authDomain: "roadtrip-in-japan.firebaseapp.com",
+      databaseURL: "https://roadtrip-in-japan-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "roadtrip-in-japan",
+      storageBucket: "roadtrip-in-japan.firebasestorage.app",
+      messagingSenderId: "381482379967",
+      appId: "1:381482379967:web:5329a4618285276073740a",
+      measurementId: "G-2J3FJ8B761"
+    };
+
+    const PASSCODE = "trip2027";
+    const DEPARTURE_DATE = "2027-02-23";
+    const STORAGE_KEY = "takamatsu_2027_trip_state_v2";
+    const FX_CACHE_KEY = "takamatsu_2027_fx_cache_v1";
+    const AUTH_KEY = "takamatsu_2027_unlocked";
+    const DB_PATH = "trips/takamatsu-2027";
+
+    const DEFAULT_PHRASES = [
+      { cat: "식당", jp: "英語のメニュー、または写真付きのメニューはありますか？", yomi: "에이고노 메뉴, 마타와 샤신쓰키노 메뉴와 아리마스카?", ko: "영어 메뉴나 사진이 있는 메뉴가 있나요?" },
+      { cat: "식당", jp: "わさび抜きでお願いします。", yomi: "와사비 누키데 오네가이시마스", ko: "와사비는 빼고 주세요." },
+      { cat: "식당", jp: "お会計をお願いします。別々で払えますか？", yomi: "오카이케이오 오네가이시마스. 베쓰베쓰데 하라에마스카?", ko: "계산 부탁드립니다. 따로 결제할 수 있나요?" },
+      { cat: "교통·차량", jp: "駐車場はどこにありますか？", yomi: "추-샤죠-와 도코니 아리마스카?", ko: "주차장은 어디에 있나요?" },
+      { cat: "교통·차량", jp: "レギュラー満タンでお願いします。", yomi: "레귤러 만탄데 오네가이시마스", ko: "레귤러 휘발유 가득 넣어주세요." },
+      { cat: "쇼핑·숙소", jp: "荷物を預かってもらえますか？", yomi: "니모쓰오 아즈카앗테 모라에마스카?", ko: "짐을 맡길 수 있을까요?" },
+      { cat: "쇼핑·숙소", jp: "免税手続きはできますか？", yomi: "멘제이 테쓰즈키와 데키마스카?", ko: "면세(택스프리) 절차가 가능한가요?" },
+      { cat: "긴급·도움", jp: "助けてください。事故に遭いました。", yomi: "타스케테 쿠다사이. 지코니 아이마시타", ko: "도와주세요. 사고가 났습니다." }
+    ];
+
+    function createDefaultState() {
+      return {
+        members: ["준용", "승민", "재형", "재웅", "윤구", "일환"],
+        fxPer100Jpy: 920,
+        fxSource: "기본값",
+        feePerPerson: 300000,
+        expectedBudget: 2400000,
+        gmapsApiKey: "",
+        candidates: [
+          {
+            id: "cand-1",
+            tag: "숙소 후보",
+            author: "준용",
+            title: "다카마쓰 역·항구 인근 주차 연계 비즈니스 호텔 (트윈 3실)",
+            url: "https://www.google.com/maps/search/?api=1&query=Takamatsu+Station+hotel+parking",
+            memo: "6인 트윈 3실 기준 주차 가능 여부 및 1박 주차 요금 확인 필요",
+            checked: false,
+            votes: { "준용": true, "승민": true, "재형": true },
+            comments: [
+              { id: "c-1", author: "승민", text: "주차장 높이 제한이랑 제휴 주차비 같이 체크해 보자!" }
+            ]
+          },
+          {
+            id: "cand-2",
+            tag: "맛집·카페",
+            author: "재형",
+            title: "사누키 우동 아침 투어 (다카마쓰 시내)",
+            url: "https://www.google.com/maps/search/?api=1&query=Sanuki+Udon+Takamatsu",
+            memo: "오전 일찍 여는 로컬 우동집 위주로 동선 묶기",
+            checked: true,
+            votes: { "준용": true, "재형": true, "재웅": true, "윤구": true },
+            comments: []
+          }
+        ],
+        days: ["1일차 (2/23)", "2일차 (2/24)", "3일차 (2/25)"],
+        schedules: [
+          {
+            id: "sch-1",
+            day: "1일차 (2/23)",
+            time: "11:30 - 13:00",
+            title: "다카마쓰 공항 도착 & 렌터카 인수",
+            transport: "공항 카운터 이동",
+            code: "香川県高松市岡本町1390-5",
+            status: "확정",
+            memo: "6인 탑승 차량(미니밴/SUV 등) 외관·타이어 영상 촬영 후 출발, 좌측통행 주의",
+            planb: "수속 지연 시 공항 리무진 버스 병행 검토"
+          },
+          {
+            id: "sch-2",
+            day: "1일차 (2/23)",
+            time: "13:30 - 15:30",
+            title: "리쓰린 공원 산책 & 점심",
+            transport: "렌터카 약 25분",
+            code: "香川県高松市栗林町1-20-16 / Mapcode 60522679*12",
+            status: "미정",
+            memo: "동문/남문 주차장 확인",
+            planb: "비 오면 다카마쓰 마루가메마치 아케이드 이동"
+          }
+        ],
+        checklist: [
+          { id: "chk-1", cat: "예약/서류", label: "여권 유효기간 확인 및 운전자 국제운전면허증 지참", assignee: "준용", done: false },
+          { id: "chk-2", cat: "차량/교통", label: "렌터카 CDW+NOC 풀커버 보험 약관 및 ETC 카드 확인", assignee: "승민", done: false },
+          { id: "chk-3", cat: "출입국/통신", label: "일본 데이터 eSIM/로밍 및 Visit Japan Web 등록", assignee: "재웅", done: false },
+          { id: "chk-4", cat: "공용", label: "공용 지갑 현금(엔화) 인출 및 비상 연락망 공유", assignee: "윤구", done: false },
+          { id: "chk-5", cat: "예약/서류", label: "숙소 3실 예약 바우처 및 체크인 규정 확인", assignee: "일환", done: false }
+        ],
+        expenses: [
+          {
+            id: "exp-1",
+            title: "초기 공용 엔화 환전(예시)",
+            amount: 60000,
+            currency: "JPY",
+            source: "pool",
+            payer: "준용",
+            participants: []
+          },
+          {
+            id: "exp-2",
+            title: "렌터카 예약금 일부 선결제(예시)",
+            amount: 180000,
+            currency: "KRW",
+            source: "personal",
+            payer: "승민",
+            participants: []
+          }
+        ],
+        helperNotes: {
+          hotel: "",
+          car: "",
+          driving: "1. 좌측통행 및 우측 와이퍼/좌측 방향지시등 주의\n2. 사고·접촉 시 즉시 정차 후 경찰(110) 및 렌터카 회사 연락(폴리스 리포트 필수)"
+        }
+      };
+    }
+
+    let state = loadLocalState();
+    let activeCandFilter = "전체";
+    let activeDay = state.days[0] || "1일차 (2/23)";
+    let activeCheckFilter = "전체";
+    let dbRef = null;
+    let isRemoteUpdating = false;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...createDefaultState(), ...parsed };
+      } catch {
+        return createDefaultState();
+      }
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("localStorage save failed:", e);
+      }
+    }
+
+    function persistState(pushRemote = true) {
+      saveLocalState();
+      if (pushRemote && dbRef && !isRemoteUpdating) {
+        set(dbRef, state).catch((err) => {
+          console.warn("Firebase write error:", err);
+          setSyncStatus("offline", "로컬 저장 모드");
+        });
+      }
+    }
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById("sync-dot");
+      const label = document.getElementById("sync-text");
+      if (!dot || !label) return;
+      dot.className = "sync-dot " + mode;
+      label.textContent = text;
+    }
+
+    function initFirebase() {
+      const hasConfig = firebaseConfig && firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("여기에") && firebaseConfig.databaseURL;
+      if (!hasConfig) {
+        setSyncStatus("offline", "로컬 저장 모드");
+        return;
+      }
+      try {
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        dbRef = ref(db, DB_PATH);
+        setSyncStatus("online", "실시간 동기화");
+
+        onValue(dbRef, (snapshot) => {
+          const val = snapshot.val();
+          if (val && typeof val === "object") {
+            isRemoteUpdating = true;
+            state = {
+              ...createDefaultState(),
+              ...val,
+              members: Array.isArray(val.members) && val.members.length ? val.members : createDefaultState().members,
+              days: Array.isArray(val.days) && val.days.length ? val.days : createDefaultState().days,
+              candidates: Array.isArray(val.candidates) ? val.candidates : [],
+              schedules: Array.isArray(val.schedules) ? val.schedules : [],
+              checklist: Array.isArray(val.checklist) ? val.checklist : [],
+              expenses: Array.isArray(val.expenses) ? val.expenses : []
+            };
+            if (!state.days.includes(activeDay)) {
+              activeDay = state.days[0];
+            }
+            saveLocalState();
+            renderMemberSelects();
+            renderAll();
+            isRemoteUpdating = false;
+            setSyncStatus("online", "실시간 동기화");
+          } else {
+            set(dbRef, state).catch(() => {});
+          }
+        }, (err) => {
+          console.warn("Firebase read error:", err);
+          setSyncStatus("offline", "규칙/연결 확인 필요");
+        });
+      } catch (e) {
+        console.warn("Firebase init error:", e);
+        setSyncStatus("offline", "로컬 저장 모드");
+      }
+    }
+
+    // Toast
+    let toastTimer = null;
+    window.showToast = function(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+    };
+
+    // Auth / Lock
+    function checkUnlock() {
+      if (sessionStorage.getItem(AUTH_KEY) === "1") {
+        document.getElementById("lock-screen").classList.add("hidden");
+        document.getElementById("app-main").classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("unlock-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("passcode-input").value.trim();
+      const errEl = document.getElementById("lock-error");
+      if (input === PASSCODE) {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        errEl.textContent = "";
+        document.getElementById("lock-screen").classList.add("hidden");
+        document.getElementById("app-main").classList.remove("hidden");
+        showToast("2027 다카마쓰 여행 보드에 입장했습니다.");
+      } else {
+        errEl.textContent = "암호가 일치하지 않습니다. (기본 암호: trip2027)";
+      }
+    });
+
+    window.lockApp = function() {
+      sessionStorage.removeItem(AUTH_KEY);
+      document.getElementById("passcode-input").value = "";
+      document.getElementById("app-main").classList.add("hidden");
+      document.getElementById("lock-screen").classList.remove("hidden");
+    };
+
+    // D-Day
+    function renderDDay() {
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const [y, m, d] = DEPARTURE_DATE.split("-").map(Number);
+      const targetMidnight = new Date(y, m - 1, d);
+      const diffDays = Math.round((targetMidnight - todayMidnight) / (1000 * 60 * 60 * 24));
+      const badge = document.getElementById("dday-badge");
+      if (diffDays > 0) badge.textContent = `D-${diffDays} (2027.02.23)`;
+      else if (diffDays === 0) badge.textContent = "D-DAY 출발일!";
+      else badge.textContent = `D+${Math.abs(diffDays)} 여행 중`;
+    }
+
+    // Exchange Rate (100 JPY -> KRW)
+    window.fetchExchangeRate = async function(notify = false) {
+      const fxMeta = document.getElementById("fx-meta");
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/JPY");
+        if (!res.ok) throw new Error("FX fetch failed");
+        const data = await res.json();
+        const krwPer1Jpy = data?.rates?.KRW;
+        if (typeof krwPer1Jpy === "number" && krwPer1Jpy > 0) {
+          const per100 = Math.round(krwPer1Jpy * 100 * 10) / 10;
+          state.fxPer100Jpy = per100;
+          state.fxSource = "실시간 API";
+          const cachePayload = {
+            fxPer100Jpy: per100,
+            updatedAt: new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })
+          };
+          localStorage.setItem(FX_CACHE_KEY, JSON.stringify(cachePayload));
+          fxMeta.textContent = `실시간 반영 (${cachePayload.updatedAt})`;
+          document.getElementById("fx-input").value = per100;
+          persistState(true);
+          renderSummaryAndSettlement();
+          if (notify) showToast(`실시간 환율 업데이트: 100엔 = ${per100}원`);
+          return;
+        }
+        throw new Error("Invalid rate");
+      } catch {
+        const cachedRaw = localStorage.getItem(FX_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          state.fxPer100Jpy = cached.fxPer100Jpy;
+          state.fxSource = "캐시";
+          fxMeta.textContent = `캐시 적용 (${cached.updatedAt} 기준 · 수정 가능)`;
+        } else {
+          state.fxSource = "수동/기본";
+          fxMeta.textContent = "자동 조회 불가 · 직접 입력 가능";
+        }
+        document.getElementById("fx-input").value = state.fxPer100Jpy;
+        renderSummaryAndSettlement();
+        if (notify) showToast("환율 자동 조회에 실패해 저장된 값 또는 수동 입력값을 사용합니다.");
+      }
+    };
+
+    window.updateManualFx = function(val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num > 0) {
+        state.fxPer100Jpy = num;
+        state.fxSource = "수동 수정";
+        document.getElementById("fx-meta").textContent = "수동 수정 적용됨";
+        persistState(true);
+        renderSummaryAndSettlement();
+        showToast(`환율이 100엔당 ${num}원으로 설정되었습니다.`);
+      }
+    };
+
+    function jpyToKrw(jpy) {
+      return Math.round((Number(jpy) || 0) * (Number(state.fxPer100Jpy) || 920) / 100);
+    }
+
+    function formatKrw(num) {
+      return `${Math.round(Number(num) || 0).toLocaleString("ko-KR")}원`;
+    }
+
+    // Tabs
+    window.switchTab = function(tabName) {
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+      });
+    };
+
+    // Member selects & participant chips
+    function renderMemberSelects() {
+      const optionsHtml = state.members.map((m) => `<option value="${escapeAttr(m)}">${escapeHtml(m)}</option>`).join("");
+      document.querySelectorAll(".member-select").forEach((sel) => {
+        const prev = sel.value;
+        sel.innerHTML = optionsHtml;
+        if (state.members.includes(prev)) sel.value = prev;
+      });
+
+      const partContainer = document.getElementById("exp-participants");
+      if (partContainer) {
+        partContainer.innerHTML = state.members.map((m) => `
+          <button type="button" class="member-chip active" data-member="${escapeAttr(m)}" onclick="this.classList.toggle('active')">${escapeHtml(m)}</button>
+        `).join("");
+      }
+    }
+
+    window.selectAllParticipants = function() {
+      document.querySelectorAll("#exp-participants .member-chip").forEach((btn) => btn.classList.add("active"));
+    };
+
+    // 1. Candidates
+    window.setCandidateFilter = function(filter, btn) {
+      activeCandFilter = filter;
+      document.querySelectorAll("#cand-filter-group .member-chip").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderCandidates();
+    };
+
+    window.addCandidate = function(e) {
+      e.preventDefault();
+      const tag = document.getElementById("cand-tag").value;
+      const author = document.getElementById("cand-author").value;
+      const title = document.getElementById("cand-title").value.trim();
+      const url = document.getElementById("cand-url").value.trim();
+      const memo = document.getElementById("cand-memo").value.trim();
+      if (!title) return;
+
+      state.candidates.unshift({
+        id: "cand-" + Date.now(),
+        tag,
+        author,
+        title,
+        url,
+        memo,
+        checked: false,
+        votes: { [author]: true },
+        comments: []
+      });
+      document.getElementById("candidate-form").reset();
+      renderMemberSelects();
+      persistState(true);
+      renderCandidates();
+      showToast("후보가 등록되었습니다.");
+    };
+
+    window.toggleCandidateChecked = function(id) {
+      const item = state.candidates.find((c) => c.id === id);
+      if (!item) return;
+      item.checked = !item.checked;
+      persistState(true);
+      renderCandidates();
+    };
+
+    window.voteCandidateByIdx = function(id, memberIdx) {
+      const item = state.candidates.find((c) => c.id === id);
+      const member = state.members[memberIdx];
+      if (!item || !member) return;
+      item.votes = item.votes || {};
+      item.votes[member] = !item.votes[member];
+      persistState(true);
+      renderCandidates();
+    };
+
+    window.addCandidateComment = function(e, id) {
+      e.preventDefault();
+      const input = document.getElementById(`c-input-${id}`);
+      const authorSel = document.getElementById(`c-author-${id}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const item = state.candidates.find((c) => c.id === id);
+      if (!item) return;
+      item.comments = item.comments || [];
+      item.comments.push({
+        id: "cmt-" + Date.now(),
+        author: authorSel.value,
+        text
+      });
+      input.value = "";
+      persistState(true);
+      renderCandidates();
+      showToast("의견이 등록되었습니다.");
+    };
+
+    window.deleteCandidate = function(id) {
+      state.candidates = state.candidates.filter((c) => c.id !== id);
+      persistState(true);
+      renderCandidates();
+      showToast("후보가 삭제되었습니다.");
+    };
+
+    function renderCandidates() {
+      const listEl = document.getElementById("candidate-list");
+      const filtered = activeCandFilter === "전체"
+        ? state.candidates
+        : state.candidates.filter((c) => c.tag === activeCandFilter);
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="item-meta" style="text-align:center; padding:18px;">해당 태그의 후보가 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((c) => {
+        const votesObj = c.votes || {};
+        const votedMembers = state.members.filter((m) => votesObj[m]);
+        const comments = c.comments || [];
+
+        const voteChips = state.members.map((m, idx) => {
+          const active = !!votesObj[m];
+          return `<button type="button" class="member-chip ${active ? "active" : ""}" onclick="voteCandidateByIdx('${c.id}', ${idx})">👍 ${escapeHtml(m)}</button>`;
+        }).join("");
+
+        const commentsHtml = comments.map((cm) => `
+          <div class="comment-row">
+            <span><strong>${escapeHtml(cm.author)}</strong>: ${escapeHtml(cm.text)}</span>
+          </div>
+        `).join("");
+
+        const memberOpts = state.members.map((m) => `<option value="${escapeAttr(m)}" ${m === c.author ? "selected" : ""}>${escapeHtml(m)}</option>`).join("");
+
+        return `
+          <div class="item-box">
+            <div class="item-top">
+              <div>
+                <span class="badge badge-blue">${escapeHtml(c.tag)}</span>
+                ${c.checked ? `<span class="badge badge-green">확인 완료</span>` : `<span class="badge badge-gray">검토 중</span>`}
+                <div class="item-title">${escapeHtml(c.title)}</div>
+                <div class="item-meta">작성자: ${escapeHtml(c.author)} · 픽 ${votedMembers.length}표${votedMembers.length ? ` (${votedMembers.map(escapeHtml).join(", ")})` : ""}</div>
+              </div>
+              <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteCandidate('${c.id}')">삭제</button>
+            </div>
+            ${c.memo ? `<p style="margin:8px 0 0; font-size:13.5px; color:var(--text-secondary);">${escapeHtml(c.memo)}</p>` : ""}
+            <div class="item-actions">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCandidateChecked('${c.id}')">
+                ${c.checked ? "확인 취소" : "확인 완료"}
+              </button>
+              ${c.url ? `<a class="btn btn-soft-blue btn-sm" href="${escapeAttr(c.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">링크 열기 ↗</a>` : ""}
+            </div>
+            <div class="chip-group" style="margin-top:10px;">${voteChips}</div>
+            <div class="comment-list">
+              ${commentsHtml}
+              <form class="comment-form" onsubmit="addCandidateComment(event, '${c.id}')">
+                <select id="c-author-${c.id}" style="width:96px; flex-shrink:0;">${memberOpts}</select>
+                <input id="c-input-${c.id}" type="text" placeholder="의견 댓글 남기기..." required />
+                <button type="submit" class="btn btn-soft-blue btn-sm">등록</button>
+              </form>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 2. Schedule & Google Maps
+    window.toggleMapsApiBox = function() {
+      document.getElementById("maps-api-box").classList.toggle("hidden");
+      document.getElementById("gmaps-api-key").value = state.gmapsApiKey || "";
+    };
+
+    window.saveMapsApiKey = function() {
+      state.gmapsApiKey = document.getElementById("gmaps-api-key").value.trim();
+      persistState(true);
+      showToast("Google Maps API 키가 저장되었습니다.");
+    };
+
+    function buildGoogleMapsUrl(origin, dest, mode) {
+      const params = new URLSearchParams({ api: "1", destination: dest, travelmode: mode || "driving" });
+      if (origin) params.set("origin", origin);
+      return `https://www.google.com/maps/dir/?${params.toString()}`;
+    }
+
+    window.openRouteInGoogleMaps = function() {
+      const origin = document.getElementById("route-origin").value.trim();
+      const dest = document.getElementById("route-dest").value.trim();
+      const mode = document.getElementById("route-mode").value;
+      if (!dest) {
+        showToast("도착지를 입력해 주세요.");
+        return;
+      }
+      window.open(buildGoogleMapsUrl(origin, dest, mode), "_blank", "noopener,noreferrer");
+    };
+
+    window.queryMapsDistance = async function() {
+      const origin = document.getElementById("route-origin").value.trim();
+      const dest = document.getElementById("route-dest").value.trim();
+      const mode = document.getElementById("route-mode").value;
+      const resBox = document.getElementById("route-result-box");
+      const manualInput = document.getElementById("route-duration-manual");
+
+      if (!origin || !dest) {
+        showToast("예상 시간 조회를 위해 출발지와 도착지를 모두 입력해 주세요.");
+        return;
+      }
+      if (!state.gmapsApiKey) {
+        resBox.innerHTML = `API 키 미등록 상태입니다. <strong>Google Maps 길찾기 열기</strong>로 바로 경로를 확인하거나 소요 시간을 직접 입력하세요.`;
+        return;
+      }
+
+      resBox.textContent = "경로 거리 및 소요 시간을 조회 중입니다...";
+      try {
+        const endpoint = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${encodeURIComponent(origin)}&destinations=${encodeURIComponent(dest)}&mode=${encodeURIComponent(mode)}&language=ko&key=${encodeURIComponent(state.gmapsApiKey)}`;
+        const resp = await fetch(endpoint);
+        const json = await resp.json();
+        const el = json?.rows?.[0]?.elements?.[0];
+        if (el && el.status === "OK") {
+          const text = `${el.duration.text} (${el.distance.text})`;
+          manualInput.value = text;
+          resBox.innerHTML = `조회 결과: <strong>${escapeHtml(text)}</strong> (${escapeHtml(mode)})`;
+        } else {
+          resBox.textContent = `조회 응답 상태: ${el?.status || json.status || "확인 필요"}. 직접 입력 또는 길찾기 버튼을 이용해 주세요.`;
+        }
+      } catch {
+        resBox.textContent = "브라우저 보안(CORS) 또는 키 제한으로 직접 조회가 차단되었습니다. 길찾기 버튼을 눌러 확인해 주세요.";
+      }
+    };
+
+    window.addDay = function() {
+      const nextNum = state.days.length + 1;
+      const label = `${nextNum}일차`;
+      state.days.push(label);
+      activeDay = label;
+      persistState(true);
+      renderScheduleSection();
+      showToast(`${label} 탭이 추가되었습니다.`);
+    };
+
+    window.addScheduleItem = function(e) {
+      e.preventDefault();
+      const day = document.getElementById("sched-day").value;
+      const time = document.getElementById("sched-time").value.trim();
+      const title = document.getElementById("sched-title").value.trim();
+      const transport = document.getElementById("sched-transport").value.trim();
+      const code = document.getElementById("sched-code").value.trim();
+      const status = document.getElementById("sched-status").value;
+      const memo = document.getElementById("sched-memo").value.trim();
+      const planb = document.getElementById("sched-planb").value.trim();
+      if (!title) return;
+
+      state.schedules.push({
+        id: "sch-" + Date.now(),
+        day,
+        time,
+        title,
+        transport,
+        code,
+        status,
+        memo,
+        planb
+      });
+      activeDay = day;
+      document.getElementById("schedule-form").reset();
+      renderScheduleSection();
+      persistState(true);
+      showToast("일정이 추가되었습니다.");
+    };
+
+    window.toggleScheduleStatus = function(id) {
+      const item = state.schedules.find((s) => s.id === id);
+      if (!item) return;
+      item.status = item.status === "확정" ? "미정" : "확정";
+      persistState(true);
+      renderScheduleSection();
+    };
+
+    window.deleteScheduleItem = function(id) {
+      state.schedules = state.schedules.filter((s) => s.id !== id);
+      persistState(true);
+      renderScheduleSection();
+      showToast("일정이 삭제되었습니다.");
+    };
+
+    window.copyScheduleCode = function(id) {
+      const item = state.schedules.find((s) => s.id === id);
+      if (item && item.code) {
+        copyText(item.code, "주소/맵코드가 복사되었습니다.");
+      }
+    };
+
+    window.copyText = function(text, toastMsg = "복사되었습니다.") {
+      if (!text) return;
+      navigator.clipboard?.writeText(text).then(() => {
+        showToast(toastMsg);
+      }).catch(() => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(toastMsg);
+      });
+    };
+
+    function renderScheduleSection() {
+      const daySelect = document.getElementById("sched-day");
+      daySelect.innerHTML = state.days.map((d) => `<option value="${escapeAttr(d)}" ${d === activeDay ? "selected" : ""}>${escapeHtml(d)}</option>`).join("");
+
+      const dayTabsEl = document.getElementById("day-tabs");
+      dayTabsEl.innerHTML = state.days.map((d, idx) => `
+        <button type="button" class="day-tab ${d === activeDay ? "active" : ""}" onclick="selectDayByIdx(${idx})">${escapeHtml(d)}</button>
+      `).join("");
+
+      const listEl = document.getElementById("schedule-list");
+      const items = state.schedules.filter((s) => s.day === activeDay);
+      if (!items.length) {
+        listEl.innerHTML = `<div class="item-meta" style="text-align:center; padding:18px;">${escapeHtml(activeDay)}에 등록된 일정이 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((s) => {
+        const mapUrl = buildGoogleMapsUrl("", s.code || s.title, "driving");
+        return `
+          <div class="item-box">
+            <div class="item-top">
+              <div>
+                <span class="badge ${s.status === "확정" ? "badge-green" : "badge-amber"}">${escapeHtml(s.status)}</span>
+                ${s.time ? `<span class="badge badge-gray">${escapeHtml(s.time)}</span>` : ""}
+                ${s.transport ? `<span class="badge badge-blue">${escapeHtml(s.transport)}</span>` : ""}
+                <div class="item-title">${escapeHtml(s.title)}</div>
+              </div>
+              <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteScheduleItem('${s.id}')">삭제</button>
+            </div>
+            ${s.code ? `<div class="item-meta" style="margin-top:4px;">📍 ${escapeHtml(s.code)}</div>` : ""}
+            ${s.memo ? `<div style="font-size:13.5px; color:var(--text-secondary); margin-top:6px;">메모: ${escapeHtml(s.memo)}</div>` : ""}
+            ${s.planb ? `<div style="font-size:13px; color:#B45309; background:var(--amber-bg); padding:7px 10px; border-radius:var(--radius-sm); margin-top:8px;"><strong>Plan B:</strong> ${escapeHtml(s.planb)}</div>` : ""}
+            <div class="item-actions">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleScheduleStatus('${s.id}')">상태 전환 (${s.status === "확정" ? "미정으로" : "확정으로"})</button>
+              ${s.code ? `<button type="button" class="btn btn-soft-blue btn-sm" onclick="copyScheduleCode('${s.id}')">주소·맵코드 복사</button>` : ""}
+              <a class="btn btn-soft-blue btn-sm" href="${escapeAttr(mapUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">지도 보기 ↗</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.selectDayByIdx = function(idx) {
+      if (state.days[idx]) {
+        activeDay = state.days[idx];
+        renderScheduleSection();
+      }
+    };
+
+    // 3. Checklist
+    window.setCheckFilter = function(filter, btn) {
+      activeCheckFilter = filter;
+      document.querySelectorAll("#check-filter-group .member-chip").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderChecklist();
+    };
+
+    window.addChecklistItem = function(e) {
+      e.preventDefault();
+      const cat = document.getElementById("check-cat").value;
+      const assignee = document.getElementById("check-assignee").value;
+      const label = document.getElementById("check-label").value.trim();
+      if (!label) return;
+
+      state.checklist.push({
+        id: "chk-" + Date.now(),
+        cat,
+        assignee,
+        label,
+        done: false
+      });
+      document.getElementById("checklist-form").reset();
+      renderMemberSelects();
+      persistState(true);
+      renderChecklist();
+      showToast("체크리스트 항목이 추가되었습니다.");
+    };
+
+    window.toggleChecklistDone = function(id) {
+      const item = state.checklist.find((c) => c.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      persistState(true);
+      renderChecklist();
+    };
+
+    window.deleteChecklistItem = function(id) {
+      state.checklist = state.checklist.filter((c) => c.id !== id);
+      persistState(true);
+      renderChecklist();
+      showToast("항목이 삭제되었습니다.");
+    };
+
+    function renderChecklist() {
+      const el = document.getElementById("checklist-items");
+      const filtered = activeCheckFilter === "전체"
+        ? state.checklist
+        : state.checklist.filter((c) => c.cat === activeCheckFilter);
+
+      if (!filtered.length) {
+        el.innerHTML = `<div class="item-meta" style="text-align:center; padding:18px;">표시할 준비물 항목이 없습니다.</div>`;
+        return;
+      }
+
+      el.innerHTML = filtered.map((c) => `
+        <div class="check-row">
+          <div class="check-left">
+            <input type="checkbox" ${c.done ? "checked" : ""} onchange="toggleChecklistDone('${c.id}')" />
+            <div>
+              <div class="check-label ${c.done ? "done" : ""}">${escapeHtml(c.label)}</div>
+              <div class="item-meta">${escapeHtml(c.cat)} · 담당: ${escapeHtml(c.assignee)}</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteChecklistItem('${c.id}')">삭제</button>
+        </div>
+      `).join("");
+    }
+
+    window.copyChecklistShare = function() {
+      const total = state.checklist.length;
+      const doneCount = state.checklist.filter((c) => c.done).length;
+      const lines = [
+        `[2027 다카마쓰 여행 준비 체크리스트 (${doneCount}/${total} 완료)]`,
+        ...state.checklist.map((c) => `${c.done ? "✅" : "⬜"} [${c.cat}] ${c.label} (${c.assignee})`)
+      ];
+      copyText(lines.join("\n"), "단톡방 공유용 체크리스트가 복사되었습니다.");
+    };
+
+    // 4. Settlement
+    window.updatePoolSettings = function() {
+      state.feePerPerson = Math.max(0, Number(document.getElementById("fee-per-person").value) || 0);
+      state.expectedBudget = Math.max(0, Number(document.getElementById("expected-budget").value) || 0);
+      persistState(true);
+      renderSummaryAndSettlement();
+    };
+
+    window.addExpense = function(e) {
+      e.preventDefault();
+      const title = document.getElementById("exp-title").value.trim();
+      const amount = Number(document.getElementById("exp-amount").value);
+      const currency = document.getElementById("exp-currency").value;
+      const source = document.getElementById("exp-source").value;
+      const payer = document.getElementById("exp-payer").value;
+      if (!title || !(amount > 0)) return;
+
+      const selectedParts = Array.from(document.querySelectorAll("#exp-participants .member-chip.active"))
+        .map((btn) => btn.dataset.member);
+      const participants = selectedParts.length ? selectedParts : [...state.members];
+
+      state.expenses.unshift({
+        id: "exp-" + Date.now(),
+        title,
+        amount,
+        currency,
+        source,
+        payer,
+        participants
+      });
+
+      document.getElementById("expense-form").reset();
+      renderMemberSelects();
+      persistState(true);
+      renderSummaryAndSettlement();
+      showToast("지출 내역이 반영되었습니다.");
+    };
+
+    window.deleteExpense = function(id) {
+      state.expenses = state.expenses.filter((e) => e.id !== id);
+      persistState(true);
+      renderSummaryAndSettlement();
+      showToast("지출 내역이 삭제되었습니다.");
+    };
+
+    function computeSettlement() {
+      const memberCount = Math.max(1, state.members.length);
+      const totalCollectedPool = (state.feePerPerson || 0) * memberCount;
+
+      let poolSpentKrw = 0;
+      let totalAllSpentKrw = 0;
+
+      const net = {};
+      state.members.forEach((m) => { net[m] = 0; });
+
+      state.expenses.forEach((exp) => {
+        const krw = exp.currency === "JPY" ? jpyToKrw(exp.amount) : Math.round(Number(exp.amount) || 0);
+        totalAllSpentKrw += krw;
+
+        const parts = (exp.participants && exp.participants.length) ? exp.participants : state.members;
+        const validParts = parts.filter((p) => state.members.includes(p));
+        const shareTargets = validParts.length ? validParts : state.members;
+        const perShare = krw / shareTargets.length;
+
+        if (exp.source === "pool") {
+          poolSpentKrw += krw;
+          shareTargets.forEach((p) => {
+            net[p] = (net[p] || 0) - perShare;
+          });
+        } else {
+          if (net[exp.payer] !== undefined) {
+            net[exp.payer] += krw;
+          }
+          shareTargets.forEach((p) => {
+            net[p] = (net[p] || 0) - perShare;
+          });
+        }
+      });
+
+      const poolRemainingKrw = totalCollectedPool - poolSpentKrw;
+
+      const debtors = [];
+      const creditors = [];
+      state.members.forEach((m) => {
+        const val = Math.round(net[m] || 0);
+        if (val < -1) debtors.push({ name: m, amount: -val });
+        else if (val > 1) creditors.push({ name: m, amount: val });
+      });
+
+      const transfers = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const pay = Math.min(debtors[i].amount, creditors[j].amount);
+        if (pay > 0) {
+          transfers.push({ from: debtors[i].name, to: creditors[j].name, amount: pay });
+        }
+        debtors[i].amount -= pay;
+        creditors[j].amount -= pay;
+        if (debtors[i].amount === 0) i++;
+        if (creditors[j].amount === 0) j++;
+      }
+
+      return {
+        totalCollectedPool,
+        poolSpentKrw,
+        poolRemainingKrw,
+        totalAllSpentKrw,
+        perPersonActual: Math.round(totalAllSpentKrw / memberCount),
+        net,
+        transfers
+      };
+    }
+
+    function renderSummaryAndSettlement() {
+      document.getElementById("fx-input").value = state.fxPer100Jpy;
+      document.getElementById("fee-per-person").value = state.feePerPerson;
+      document.getElementById("expected-budget").value = state.expectedBudget;
+
+      const s = computeSettlement();
+
+      document.getElementById("summary-wallet").textContent = formatKrw(s.poolRemainingKrw);
+      document.getElementById("summary-wallet-sub").textContent = `모금 ${formatKrw(s.totalCollectedPool)} · 사용 ${formatKrw(s.poolSpentKrw)}`;
+
+      document.getElementById("summary-budget").textContent = formatKrw(state.expectedBudget);
+      document.getElementById("summary-per-person").textContent = `실지출 ${formatKrw(s.totalAllSpentKrw)} · 1인 약 ${formatKrw(s.perPersonActual)}`;
+
+      document.getElementById("pool-collected").textContent = formatKrw(s.totalCollectedPool);
+      document.getElementById("pool-remaining-box").innerHTML = `${formatKrw(s.poolRemainingKrw)} <span style="font-size:13px; color:var(--text-muted); font-weight:600;">(사용 ${formatKrw(s.poolSpentKrw)})</span>`;
+
+      const balEl = document.getElementById("member-balances");
+      balEl.innerHTML = state.members.map((m) => {
+        const val = Math.round(s.net[m] || 0);
+        const cls = val > 0 ? "pos" : val < 0 ? "neg" : "";
+        const label = val > 0 ? `+${formatKrw(val)} (받을 돈)` : val < 0 ? `${formatKrw(val)} (보낼 돈)` : "정산 완료 (0원)";
+        return `
+          <div class="balance-item">
+            <strong>${escapeHtml(m)}</strong>
+            <span class="${cls}">${label}</span>
+          </div>
+        `;
+      }).join("");
+
+      const trEl = document.getElementById("transfer-list");
+      if (!s.transfers.length) {
+        trEl.innerHTML = `<div class="item-meta">추가 송금이 필요한 금액이 없습니다.</div>`;
+      } else {
+        trEl.innerHTML = s.transfers.map((t) => `
+          <div class="balance-item">
+            <span><strong>${escapeHtml(t.from)}</strong> → <strong>${escapeHtml(t.to)}</strong></span>
+            <span class="pos">${formatKrw(t.amount)}</span>
+          </div>
+        `).join("");
+      }
+
+      const expEl = document.getElementById("expense-list");
+      if (!state.expenses.length) {
+        expEl.innerHTML = `<div class="item-meta" style="text-align:center; padding:18px;">등록된 지출 내역이 없습니다.</div>`;
+      } else {
+        expEl.innerHTML = state.expenses.map((exp) => {
+          const krw = exp.currency === "JPY" ? jpyToKrw(exp.amount) : Math.round(Number(exp.amount) || 0);
+          const origText = exp.currency === "JPY" ? `${Number(exp.amount).toLocaleString("ko-KR")}엔 (약 ${formatKrw(krw)})` : formatKrw(krw);
+          const partText = (exp.participants && exp.participants.length) ? exp.participants.map(escapeHtml).join(", ") : "전체";
+          return `
+            <div class="item-box">
+              <div class="item-top">
+                <div>
+                  <span class="badge ${exp.source === "pool" ? "badge-blue" : "badge-amber"}">${exp.source === "pool" ? "공용 지갑" : "개인 선결제"}</span>
+                  <div class="item-title">${escapeHtml(exp.title)} · ${origText}</div>
+                  <div class="item-meta">결제자: ${escapeHtml(exp.payer)} · 참여: ${partText}</div>
+                </div>
+                <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteExpense('${exp.id}')">삭제</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    window.copySettlementShare = function() {
+      const s = computeSettlement();
+      const lines = [
+        `[2027 다카마쓰 여행 정산 요약 (100JPY = ${state.fxPer100Jpy}원)]`,
+        `· 공용 지갑 잔액: ${formatKrw(s.poolRemainingKrw)} (사용 ${formatKrw(s.poolSpentKrw)})`,
+        `· 총 지출: ${formatKrw(s.totalAllSpentKrw)} / 예상 예산: ${formatKrw(state.expectedBudget)}`,
+        `· 추천 송금:`
+      ];
+      if (!s.transfers.length) lines.push("  - 추가 송금 없음");
+      else s.transfers.forEach((t) => lines.push(`  - ${t.from} → ${t.to}: ${formatKrw(t.amount)}`));
+      copyText(lines.join("\n"), "단톡방 공유용 정산 결과가 복사되었습니다.");
+    };
+
+    // 5. Helper
+    function renderHelper() {
+      document.getElementById("note-hotel").value = state.helperNotes?.hotel || "";
+      document.getElementById("note-car").value = state.helperNotes?.car || "";
+      document.getElementById("note-driving").value = state.helperNotes?.driving || "";
+
+      const listEl = document.getElementById("phrase-list");
+      listEl.innerHTML = DEFAULT_PHRASES.map((p, idx) => `
+        <button type="button" class="phrase-card" onclick="openPhraseModal(${idx})">
+          <span class="badge badge-gray" style="align-self:flex-start;">${escapeHtml(p.cat)}</span>
+          <div class="phrase-jp">${escapeHtml(p.jp)}</div>
+          <div class="phrase-yomi">${escapeHtml(p.yomi)}</div>
+          <div class="phrase-ko">${escapeHtml(p.ko)}</div>
+        </button>
+      `).join("");
+    }
+
+    window.saveHelperNotes = function() {
+      state.helperNotes = {
+        hotel: document.getElementById("note-hotel").value,
+        car: document.getElementById("note-car").value,
+        driving: document.getElementById("note-driving").value
+      };
+      persistState(true);
+      showToast("현지 도우미 메모가 저장되었습니다.");
+    };
+
+    window.openPhraseModal = function(idx) {
+      const p = DEFAULT_PHRASES[idx];
+      if (!p) return;
+      document.getElementById("modal-phrase-cat").textContent = p.cat;
+      document.getElementById("modal-phrase-jp").textContent = p.jp;
+      document.getElementById("modal-phrase-yomi").textContent = p.yomi;
+      document.getElementById("modal-phrase-ko").textContent = p.ko;
+      document.getElementById("phrase-modal").classList.remove("hidden");
+    };
+
+    window.closePhraseModal = function() {
+      document.getElementById("phrase-modal").classList.add("hidden");
+    };
+
+    // 6. Settings & Backup
+    window.saveMembers = function() {
+      const raw = document.getElementById("members-input").value;
+      const parsed = raw.split(",").map((s) => s.trim()).filter(Boolean);
+      if (!parsed.length) {
+        showToast("최소 1명 이상의 멤버 이름을 입력해 주세요.");
+        return;
+      }
+      state.members = parsed;
+      renderMemberSelects();
+      persistState(true);
+      renderAll();
+      showToast("멤버 목록이 저장되었습니다.");
+    };
+
+    window.exportBackupCode = function() {
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      document.getElementById("backup-code-area").value = encoded;
+      copyText(encoded, "백업 코드가 복사되었습니다.");
+    };
+
+    window.importBackupCode = function() {
+      const raw = document.getElementById("backup-code-area").value.trim();
+      if (!raw) {
+        showToast("불러올 백업 코드를 붙여넣어 주세요.");
+        return;
+      }
+      try {
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (!decoded || typeof decoded !== "object") throw new Error("Invalid payload");
+        state = { ...createDefaultState(), ...decoded };
+        if (!Array.isArray(state.members) || !state.members.length) {
+          state.members = createDefaultState().members;
+        }
+        if (!Array.isArray(state.days) || !state.days.length) {
+          state.days = createDefaultState().days;
+        }
+        activeDay = state.days[0];
+        renderMemberSelects();
+        persistState(true);
+        renderAll();
+        showToast("백업 코드를 불러와 복원했습니다.");
+      } catch (err) {
+        console.warn("Backup import error:", err);
+        showToast("올바른 백업 코드 형식이 아닙니다.");
+      }
+    };
+
+    window.resetDemoData = function() {
+      const fresh = createDefaultState();
+      fresh.fxPer100Jpy = state.fxPer100Jpy;
+      fresh.fxSource = state.fxSource;
+      fresh.gmapsApiKey = state.gmapsApiKey;
+      state = fresh;
+      activeDay = state.days[0];
+      renderMemberSelects();
+      persistState(true);
+      renderAll();
+      showToast("초기 샘플 데이터로 리셋되었습니다.");
+    };
+
+    // Esc helpers
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/`/g, "&#96;");
+    }
+
+    function escapeJs(str) {
+      return String(str ?? "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '\\"')
+        .replace(/\n/g, "\\n");
+    }
+
+    function renderAll() {
+      document.getElementById("members-input").value = state.members.join(", ");
+      renderDDay();
+      renderCandidates();
+      renderScheduleSection();
+      renderChecklist();
+      renderSummaryAndSettlement();
+      renderHelper();
+    }
+
+    // Boot
+    checkUnlock();
+    renderMemberSelects();
+    renderAll();
+    fetchExchangeRate(false);
+    initFirebase();
+  </script>
+</body>
+</html>
