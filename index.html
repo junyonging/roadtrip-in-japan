@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#3182F6" />
-  <title>2027 다카마쓰 로드트립 | 여행 준비 & 현장 동행</title>
+  <meta property="og:title" content="2027 일본 로드트립 | 여행 준비 & 가이드라인" />
+  <meta property="og:description" content="2027.02.23 출발 일본 로드트립 멤버 전용 준비 및 가이드라인 보드" />
+  <title>2027 일본 로드트립 | 여행 준비 & 가이드라인</title>
   <style>
     :root {
       --bg: #F2F4F6;
@@ -658,7 +660,7 @@
   <!-- 1. 입장 암호 잠금 화면 -->
   <section id="lock-screen">
     <div class="lock-card">
-      <div class="lock-badge">2027.02.23 출발 · 다카마쓰 로드트립</div>
+      <div class="lock-badge">2027.02.23 출발 · 일본 로드트립</div>
       <h1 class="lock-title">여행 멤버 전용 공간</h1>
       <p class="lock-desc">준용 · 승민 · 재형 · 재웅 · 윤구 · 일환<br />후보 투표, 일정·경로, 체크리스트, 공용 정산 보드</p>
       <form id="unlock-form">
@@ -666,7 +668,7 @@
           id="passcode-input"
           class="lock-input"
           type="password"
-          placeholder="입장 암호를 입력하세요 (trip2027)"
+          placeholder="입장 암호를 입력하세요"
           autocomplete="current-password"
           required
         />
@@ -681,7 +683,7 @@
     <header>
       <div class="top-bar">
         <div class="brand-group">
-          <h1 class="brand-title">다카마쓰 2027</h1>
+          <h1 class="brand-title">2027 일본 로드트립</h1>
           <span id="dday-badge" class="dday-pill">D-Day</span>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
@@ -758,8 +760,8 @@
             <input id="cand-title" type="text" placeholder="예: 리쓰린 공원 근처 주차 가능 호텔 / 사누키 우동 맛집" required />
           </div>
           <div class="form-full">
-            <label class="field-label">URL (선택)</label>
-            <input id="cand-url" type="url" placeholder="https://..." />
+            <label class="field-label">URL (필수)</label>
+            <input id="cand-url" type="url" placeholder="https://..." required />
           </div>
           <div class="form-full">
             <label class="field-label">메모</label>
@@ -1143,9 +1145,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-    // =========================================================================
-    // [Firebase 설정] 다른 Firebase 프로젝트를 쓸 경우 아래 객체만 교체하세요.
-    // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyARXAIGftt-2FgQRkl9VrG68nvNVvq9c10",
       authDomain: "roadtrip-in-japan.firebaseapp.com",
@@ -1387,9 +1386,9 @@
         errEl.textContent = "";
         document.getElementById("lock-screen").classList.add("hidden");
         document.getElementById("app-main").classList.remove("hidden");
-        showToast("2027 다카마쓰 여행 보드에 입장했습니다.");
+        showToast("2027 일본 로드트립 보드에 입장했습니다.");
       } else {
-        errEl.textContent = "암호가 일치하지 않습니다. (기본 암호: trip2027)";
+        errEl.textContent = "입장 암호가 일치하지 않습니다.";
       }
     });
 
@@ -1521,7 +1520,10 @@
       const title = document.getElementById("cand-title").value.trim();
       const url = document.getElementById("cand-url").value.trim();
       const memo = document.getElementById("cand-memo").value.trim();
-      if (!title) return;
+      if (!title || !url) {
+        showToast("제목과 URL을 모두 입력해 주세요.");
+        return;
+      }
 
       state.candidates.unshift({
         id: "cand-" + Date.now(),
@@ -1909,7 +1911,7 @@
       const total = state.checklist.length;
       const doneCount = state.checklist.filter((c) => c.done).length;
       const lines = [
-        `[2027 다카마쓰 여행 준비 체크리스트 (${doneCount}/${total} 완료)]`,
+        `[2027 일본 여행 준비 체크리스트 (${doneCount}/${total} 완료)]`,
         ...state.checklist.map((c) => `${c.done ? "✅" : "⬜"} [${c.cat}] ${c.label} (${c.assignee})`)
       ];
       copyText(lines.join("\n"), "단톡방 공유용 체크리스트가 복사되었습니다.");
@@ -2096,7 +2098,7 @@
     window.copySettlementShare = function() {
       const s = computeSettlement();
       const lines = [
-        `[2027 다카마쓰 여행 정산 요약 (100JPY = ${state.fxPer100Jpy}원)]`,
+        `[2027 일본 여행 정산 요약 (100JPY = ${state.fxPer100Jpy}원)]`,
         `· 공용 지갑 잔액: ${formatKrw(s.poolRemainingKrw)} (사용 ${formatKrw(s.poolSpentKrw)})`,
         `· 총 지출: ${formatKrw(s.totalAllSpentKrw)} / 예상 예산: ${formatKrw(state.expectedBudget)}`,
         `· 추천 송금:`
